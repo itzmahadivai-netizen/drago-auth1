@@ -1,0 +1,6 @@
+{
+  "name": "DRAGO AUTH",
+  "description": "Self-hosted software authentication, licensing, HWID binding, and user-management SaaS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
