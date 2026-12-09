@@ -1,7 +1,7 @@
-import crypto from 'node:crypto';
+﻿import crypto from 'node:crypto';
 import { hash as argon2Hash, verify as argon2Verify } from '@node-rs/argon2';
 import { SignJWT, jwtVerify } from 'jose';
-import type { UserRole } from '@/src/types';
+import type { UserRole } from '../../src/types/index.js';
 
 // Precomputed dummy Argon2id hash for constant-time unknown-user defense
 let dummyHashCache: string | null = null;

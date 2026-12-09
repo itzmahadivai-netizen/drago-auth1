@@ -1,8 +1,8 @@
-import crypto from 'node:crypto';
+﻿import crypto from 'node:crypto';
 import { hash as argon2Hash } from '@node-rs/argon2';
 import { eq } from 'drizzle-orm';
-import { getDb } from './client';
-import { settings, users } from './schema';
+import { getDb } from './client.js';
+import { settings, users } from './schema.js';
 
 export const ALL_ADMIN_PERMISSIONS = [
   'apps.manage',

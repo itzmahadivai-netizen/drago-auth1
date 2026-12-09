@@ -1,8 +1,8 @@
-import crypto from 'node:crypto';
+﻿import crypto from 'node:crypto';
 import { Hono } from 'hono';
 import { and, desc, eq } from 'drizzle-orm';
 import { z } from 'zod';
-import { getDb } from '../db/client';
+import { getDb } from '../db/client.js';
 import {
   announcements,
   apiCredentials,
@@ -14,8 +14,8 @@ import {
   licenses,
   usedNonces,
   users,
-} from '../db/schema';
-import { getClientIp } from '../middleware/auth';
+} from '../db/schema.js';
+import { getClientIp } from '../middleware/auth.js';
 import {
   generateRandomHex,
   hashPassword,
@@ -23,8 +23,8 @@ import {
   timingSafeEqualHex,
   verifyDummyPassword,
   verifyPassword,
-} from '../services/crypto';
-import { consumeRateLimit, isIpBlocked, recordSecurityEvent } from '../services/rateLimit';
+} from '../services/crypto.js';
+import { consumeRateLimit, isIpBlocked, recordSecurityEvent } from '../services/rateLimit.js';
 
 const ephemeralEd25519 = crypto.generateKeyPairSync('ed25519');
 

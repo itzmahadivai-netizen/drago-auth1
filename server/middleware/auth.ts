@@ -1,9 +1,9 @@
-import type { Context, Next } from 'hono';
+﻿import type { Context, Next } from 'hono';
 import { eq } from 'drizzle-orm';
-import { getDb } from '../db/client';
-import { auditLogs, users } from '../db/schema';
-import { verifyAccessToken, type AccessTokenClaims } from '../services/crypto';
-import type { UserRole } from '@/src/types';
+import { getDb } from '../db/client.js';
+import { auditLogs, users } from '../db/schema.js';
+import { verifyAccessToken, type AccessTokenClaims } from '../services/crypto.js';
+import type { UserRole } from '../../src/types/index.js';
 
 export interface AuthEnv {
   Variables: {

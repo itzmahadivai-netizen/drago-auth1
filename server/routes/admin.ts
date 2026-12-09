@@ -1,9 +1,9 @@
-import crypto from 'node:crypto';
+﻿import crypto from 'node:crypto';
 import { Hono } from 'hono';
 import { desc, eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
-import { getDb } from '../db/client';
-import { ALL_ADMIN_PERMISSIONS } from '../db/bootstrap';
+import { getDb } from '../db/client.js';
+import { ALL_ADMIN_PERMISSIONS } from '../db/bootstrap.js';
 import {
   announcements,
   apiCredentials,
@@ -19,7 +19,7 @@ import {
   settings,
   subscriptionPlans,
   users,
-} from '../db/schema';
+} from '../db/schema.js';
 import {
   getClientIp,
   requireAuth,
@@ -27,7 +27,7 @@ import {
   requireRole,
   writeAuditLog,
   type AuthEnv,
-} from '../middleware/auth';
+} from '../middleware/auth.js';
 import {
   decryptAppSecret,
   generateAppSecret,
@@ -35,10 +35,10 @@ import {
   hashPassword,
   resolveExpiryFromDuration,
   type DurationInput,
-} from '../services/crypto';
-import { getEd25519PublicKeyPem } from './v1';
-import { emailSchema, passwordSchema, usernameSchema } from '@/src/lib/validation';
-import type { LicenseStatus, LicenseType } from '@/src/types';
+} from '../services/crypto.js';
+import { getEd25519PublicKeyPem } from './v1.js';
+import { emailSchema, passwordSchema, usernameSchema } from '../../src/lib/validation.js';
+import type { LicenseStatus, LicenseType } from '../../src/types/index.js';
 
 const durationSchema = z.discriminatedUnion('mode', [
   z.object({ mode: z.literal('lifetime') }),

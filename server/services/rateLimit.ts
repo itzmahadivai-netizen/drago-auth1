@@ -1,6 +1,6 @@
-import { and, eq, gt, isNull, or } from 'drizzle-orm';
-import { getDb } from '../db/client';
-import { ipRules, rateLimits, securityEvents } from '../db/schema';
+﻿import { and, eq, gt, isNull, or } from 'drizzle-orm';
+import { getDb } from '../db/client.js';
+import { ipRules, rateLimits, securityEvents } from '../db/schema.js';
 
 export async function consumeRateLimit(
   key: string,

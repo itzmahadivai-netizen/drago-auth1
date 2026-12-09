@@ -1,10 +1,10 @@
-import crypto from 'node:crypto';
+﻿import crypto from 'node:crypto';
 import { Hono } from 'hono';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { and, desc, eq, gt, isNull, ne, sql } from 'drizzle-orm';
 import { z } from 'zod';
-import { getDb } from '../db/client';
-import { ALL_ADMIN_PERMISSIONS } from '../db/bootstrap';
+import { getDb } from '../db/client.js';
+import { ALL_ADMIN_PERMISSIONS } from '../db/bootstrap.js';
 import {
   loginHistory,
   passwordResetTokens,
@@ -12,13 +12,13 @@ import {
   sessions,
   settings,
   users,
-} from '../db/schema';
+} from '../db/schema.js';
 import {
   getClientIp,
   requireAuth,
   writeAuditLog,
   type AuthEnv,
-} from '../middleware/auth';
+} from '../middleware/auth.js';
 import {
   generateRandomHex,
   generateRecoveryCodeBatch,
@@ -27,21 +27,21 @@ import {
   signAccessToken,
   verifyDummyPassword,
   verifyPassword,
-} from '../services/crypto';
-import { getEmailProvider } from '../services/email';
+} from '../services/crypto.js';
+import { getEmailProvider } from '../services/email.js';
 import {
   consumeRateLimit,
   isIpBlocked,
   recordSecurityEvent,
-} from '../services/rateLimit';
+} from '../services/rateLimit.js';
 import {
   emailSchema,
   forgotPasswordFormSchema,
   loginFormSchema,
   passwordSchema,
   usernameSchema,
-} from '@/src/lib/validation';
-import type { UserRole } from '@/src/types';
+} from '../../src/lib/validation.js';
+import type { UserRole } from '../../src/types/index.js';
 
 const REFRESH_COOKIE_NAME = 'drago_refresh';
 const REFRESH_TTL_MS = 30 * 24 * 60 * 60 * 1000;

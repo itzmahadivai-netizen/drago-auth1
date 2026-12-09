@@ -1,9 +1,9 @@
-import 'dotenv/config';
+﻿import 'dotenv/config';
 import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import { getRequestListener } from '@hono/node-server';
-import { app as honoApp } from './server/app';
+import { app as honoApp } from './server/app.js';
 
 const PORT = Number(process.env.PORT) || 3000;
 const isProd = process.env.NODE_ENV === 'production';
